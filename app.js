@@ -3,6 +3,13 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var mongoose = require('mongoose');
+var mongoUrl = process.env.MONGODB_URI;
+if (!mongoUrl) throw new Error('Укажите MONGODB_URI перед запуском');
+mongoose.connect(mongoUrl, { autoIndex: false, autoCreate: false }).catch(function() {
+  console.error('Не удалось подключиться к MongoDB. Проверьте MONGODB_URI и сервер.');
+  process.exit(1);
+});
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');

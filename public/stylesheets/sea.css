@@ -1,0 +1,134 @@
+
+        /* --- ОБЩИЕ СТИЛИ --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #03111e; /* Глубокий тёмно-синий, почти ночное море */
+            color: #a9d6e5; /* Светло-голубой, как пена */
+            line-height: 1.6;
+        }
+
+        /* --- ШАПКА --- */
+        header {
+            background-color: #0a1f2e;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid #00b4ff; /* Неоново-голубая полоска */
+            box-shadow: 0 4px 20px rgba(0, 180, 255, 0.4);
+        }
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.5em;
+            margin: 0 0 15px 0;
+            background: linear-gradient(90deg, #00d4ff, #7bdcff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(0, 180, 255, 0.6);
+            letter-spacing: 2px;
+        }
+        nav a {
+            color: #a9d6e5;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        nav a:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 12px #00b4ff;
+        }
+
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #0a1f2e;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #1e4a6b;
+            box-shadow: 0 0 40px rgba(0, 100, 180, 0.25);
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #00d4ff;
+            border-bottom: 2px solid #0077b6;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 8px rgba(0, 200, 255, 0.3);
+        }
+        p {
+            font-weight: 300;
+            font-size: 1.1em;
+        }
+        strong {
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 0 6px rgba(0, 200, 255, 0.4);
+        }
+
+        /* --- БЛОКИ С "МЕМАМИ" (морскими фактами) --- */
+        .meme-block {
+            background: #03111e;
+            border-left: 5px solid #00b4ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .meme-block:hover {
+            background: #0d2940;
+            box-shadow: 0 0 25px rgba(0, 180, 255, 0.35);
+            transform: translateX(5px);
+        }
+        .meme-block em {
+            color: #5fa8c9;
+        }
+
+        /* --- КОД (шпаргалка) --- */
+        code {
+            background: #0d2940;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #00e5ff;
+            border: 1px solid #1e4a6b;
+        }
+
+        /* --- СПИСКИ --- */
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* --- ССЫЛКИ --- */
+        a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #7bdcff;
+            text-decoration: underline;
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #0a1f2e;
+            color: #5fa8c9;
+            margin-top: 60px;
+            border-top: 1px solid #1e4a6b;
+            font-size: 0.9em;
+        }
+    

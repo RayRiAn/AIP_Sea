@@ -13,3 +13,8 @@ node_modules
 
 # Debug log from npm
 .DS_Store
+
+# Локальные настройки подключения
+.env
+.env.*
+!.env.example

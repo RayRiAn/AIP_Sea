@@ -1,8 +1,9 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
-}
-
-a {
-  color: #00B7FF;
-}
+/* Согласование Bootstrap с исходным шаблоном my-site-sea. */
+header, main, footer, .meme-block { box-sizing: content-box; }
+h1 { line-height: 1.6; }
+h2 { font-size: 1.5em; line-height: 1.6; margin-bottom: .83em; }
+p { margin-top: 1em; margin-bottom: 1em; }
+ul { margin-top: 1em; margin-bottom: 1em; }
+code { font-size: 1em; }
+.sea-navigation { margin-top: 15px; }
+main img { max-width: 100%; height: auto; }
