@@ -5,7 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
 var session = require('express-session');
-var MongoStore = require('connect-mongo');
+var MongoStore = require('connect-mongo').MongoStore;
 if (!process.env.SESSION_SECRET) throw new Error('Укажите SESSION_SECRET перед запуском');
 var mongoUrl = process.env.MONGODB_URI;
 if (!mongoUrl) throw new Error('Укажите MONGODB_URI перед запуском');
