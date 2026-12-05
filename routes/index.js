@@ -9,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 router.get('/logreg', function(req, res, next) {
-  res.render('logreg', { title: 'Вход' });
+  res.render('logreg', { title: 'Вход', error: null });
 });
 
 router.post('/logreg', async function(req, res, next) {
@@ -17,7 +17,7 @@ router.post('/logreg', async function(req, res, next) {
   var password = req.body.password;
   if (typeof username !== 'string' || typeof password !== 'string' ||
       !username.trim() || !password || username.length > 100 || password.length > 1024) {
-    return res.status(400).render('logreg', { title: 'Вход' });
+    return res.status(400).render('logreg', { title: 'Вход', error: 'Введите имя и пароль допустимой длины' });
   }
   try {
     var users = await User.find({ username: username });
@@ -27,7 +27,7 @@ router.post('/logreg', async function(req, res, next) {
       await user.save();
     } else {
       user = users[0];
-      if (!user.checkPassword(password)) return res.render('logreg', { title: 'Вход' });
+      if (!user.checkPassword(password)) return res.render('logreg', { title: 'Вход', error: 'Пароль неверный' });
     }
     // Новый идентификатор сессии после входа защищает от фиксации сессии.
     var counter = req.session.counter;
