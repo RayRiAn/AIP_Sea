@@ -50,7 +50,9 @@ app.use(function(req, res, next) {
   next();
 });
 
+app.use(function(req, res, next) { res.locals.user = null; next(); });
 app.use(require('./middlewares/createMenu'));
+app.use(require('./middlewares/createUser'));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
