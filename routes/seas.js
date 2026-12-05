@@ -3,10 +3,6 @@ var router = express.Router();
 var Sea = require('../models/sea').Sea;
 var createError = require('http-errors');
 
-router.get('/', function(req, res, next) {
-  res.send('Новый маршрутизатор для маршрутов, начинающихся с seas');
-});
-
 router.get('/:nick', async function(req, res, next) {
   try {
     var seas = await Sea.find({ nick: req.params.nick });
