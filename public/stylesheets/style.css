@@ -13,3 +13,5 @@ main img { max-width: 100%; height: auto; }
 .form-control:focus { background: #0d2940; color: #ffffff; border-color: #00b4ff; }
 .form-control::placeholder { color: #5fa8c9; }
 .btn-primary { background: #0077b6; border-color: #00b4ff; }
+
+.logout-form { display: inline; }
