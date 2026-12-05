@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
 var session = require('express-session');
+var MongoStore = require('connect-mongo');
 if (!process.env.SESSION_SECRET) throw new Error('Укажите SESSION_SECRET перед запуском');
 var mongoUrl = process.env.MONGODB_URI;
 if (!mongoUrl) throw new Error('Укажите MONGODB_URI перед запуском');
@@ -35,7 +36,8 @@ app.use(session({
   cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: mongoUrl })
 }));
 
 app.use('/', indexRouter);
