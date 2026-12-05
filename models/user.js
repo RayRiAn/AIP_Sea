@@ -18,4 +18,10 @@ userSchema.methods.encryptPassword = function(password) {
   return crypto.scryptSync(password, this.salt, 64).toString('hex');
 };
 
+userSchema.methods.checkPassword = function(password) {
+  var actual = Buffer.from(this.encryptPassword(password), 'hex');
+  var expected = Buffer.from(this.hashedPassword, 'hex');
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+};
+
 module.exports.User = mongoose.model('User', userSchema);

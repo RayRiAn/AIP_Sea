@@ -19,6 +19,11 @@ var usersRouter = require('./routes/users');
 var seasRouter = require('./routes/seas');
 
 var app = express();
+mongoose.connection.once('open', function() {
+  require('./models/user').User.createIndexes().catch(function() {
+    console.error('Не удалось создать индекс пользователей');
+  });
+});
 
 // view engine setup
 app.engine('ejs', require('ejs-locals'));
