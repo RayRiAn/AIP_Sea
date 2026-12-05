@@ -4,6 +4,8 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
+var session = require('express-session');
+if (!process.env.SESSION_SECRET) throw new Error('Укажите SESSION_SECRET перед запуском');
 var mongoUrl = process.env.MONGODB_URI;
 if (!mongoUrl) throw new Error('Укажите MONGODB_URI перед запуском');
 mongoose.connect(mongoUrl, { autoIndex: false, autoCreate: false }).catch(function() {
@@ -27,6 +29,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' },
+  proxy: true,
+  resave: true,
+  saveUninitialized: true
+}));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
