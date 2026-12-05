@@ -22,6 +22,7 @@
         </nav>
         <nav class="sea-navigation" aria-label="Моря">
             <a href="/">Главная</a>
+            <a href="/logreg">Войти</a>
             <% if (typeof nav === 'object' && nav) { nav.forEach(function(item) { %>
             <a href="/seas/<%= encodeURIComponent(item.nick) %>"><%= item.title %></a>
             <% }); } %>

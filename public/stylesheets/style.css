@@ -7,3 +7,9 @@ ul { margin-top: 1em; margin-bottom: 1em; }
 code { font-size: 1em; }
 .sea-navigation { margin-top: 15px; }
 main img { max-width: 100%; height: auto; }
+
+/* Новые элементы формы используют цвета исходного шаблона. */
+.form-control { background: #03111e; color: #a9d6e5; border-color: #1e4a6b; }
+.form-control:focus { background: #0d2940; color: #ffffff; border-color: #00b4ff; }
+.form-control::placeholder { color: #5fa8c9; }
+.btn-primary { background: #0077b6; border-color: #00b4ff; }
